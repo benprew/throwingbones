@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>*Decompiling 1997's MTG Shandalar to ANSI C with Ghidra and AI*</title>
+<meta name="author" content="Ben" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title"><b>Decompiling 1997's MTG Shandalar to ANSI C with Ghidra and AI</b></h1>
+<p><strong>Tags:</strong> <span class="tags"><a href="../tags/s30.html">s30</a> <a href="../tags/programming.html">programming</a></span></p>
+
+<div id="outline-container-the-original-mtg-deckbuilding-game" class="outline-2">
+<h2 id="the-original-mtg-deckbuilding-game">The Original MTG Deckbuilding Game</h2>
+<div class="outline-text-2" id="text-the-original-mtg-deckbuilding-game">
+<p>
+Back in 1997 Microprose released <i>Magic the Gathering</i> for PC aka <b>Shandalar</b>. It's a very unique game, even for its time. It was part RPG, part deckbuilder and part roguelike. It let you wander a fantasy overworld, gamble cards on ante matches and acquire the Power Nine in deadly dungeons.
+</p>
+
+<p>
+For nearly 30 years even after numerous fan updates and improvements the source code has been unavailable.
+</p>
+
+<p>
+Recently I bought an original Microprose CD off eBay with the goal to reverse engineer the game and recreate, as much as possible, the original source code. Using a combination of Ghidra and modern AI, I was able to convert the MAGIC.exe binary and .DLLs into <b>fully compilable ANSI C99 source code</b>.
+</p>
+
+<p>
+The codebase helped me answer decades-old questions, countered "common knowledge" about how the AI worked and even uncovered test tools written by the original team.
+</p>
+</div>
+</div>
+<div id="outline-container-the-decompilation-pipeline-ghidra-ai" class="outline-2">
+<h2 id="the-decompilation-pipeline-ghidra-ai">The Decompilation Pipeline: Ghidra + AI</h2>
+<div class="outline-text-2" id="text-the-decompilation-pipeline-ghidra-ai">
+<p>
+Decompiling a 90's Win32/DirectX 2 game is messy. The raw decompilation is full of unnamed pointers, mangled global variables and inscrutable function names.
+</p>
+
+<p>
+As additional cleanup steps were added, I ended up with a 4-step pipeline that I ran across the entire codebase. A combination of Ghidra settings and post export scripts (in scripts/) renamed symbols across the codebase, identified subsystems and grouped related functions into individual files.
+</p>
+
+<ul class="org-ul">
+<li><b>1. ANSI C Exporter Configuration:</b> Automated Ghidra headlessly across all seven binaries, forcing the C decompiler into strict ANSI C mode with standard block comments and exported type definitions.</li>
+<li><b>2. String &amp; Source Archaeology:</b> Scanned the binaries for leftover 1990s assert() file paths and traced cross-references to automatically reconstruct Sid Meier and Ned Way’s original source file structure.</li>
+<li><b>3. Automated Two-Way Symbol Renaming:</b> Extracted string contexts and API call graphs into CSV symbol maps, using custom Ghidra scripts to rename over 1,650 functions and 268 global game-state variables.</li>
+<li><b>4. C99 Type &amp; Variable Normalization:</b> Replaced raw Ghidra pseudo-types (undefined4, byte) and decompiler artifact variables (unaff_EBP, iVar1) with modern fixed-width C99 types and readable identifiers.</li>
+</ul>
+
+<p>
+For this workflow, the AI was incredible. Ghidra was able to identify functions from the decompiled assembly, but the AI did the bulk of the renaming, working backwards and incrementally deciphering a function's effect.
+</p>
+</div>
+<div id="outline-container-before-after-example" class="outline-3">
+<h3 id="before-after-example">Before/After Example</h3>
+<div class="outline-text-3" id="text-before-after-example">
+<p>
+Here's an example of what the initial source looks like vs after several rounds of AI, it's pretty readable!
+</p>
+</div>
+<div id="outline-container-before" class="outline-4">
+<h4 id="before">Before</h4>
+<div class="outline-text-4" id="text-before">
+<div class="org-src-container">
+<pre class="src src-c">undefined4 FUN_004d1cc4(int param_1, int param_2, int param_3)
+{
+  int iVar1;
+  undefined4 uVar2;
+
+  if (param_3 == 0x73) {
+    uVar2 = (*(uint *)(DAT_006a5f3c + param_2 * 0x120 + param_1 * 0x5b20) &amp;
+             0x20010) == 0;
+  }
+  else {
+    if (param_3 == 0x6d) {
+      *(uint *)(DAT_006a5f3c + param_2 * 0x120 + param_1 * 0x5b20) =
+        *(uint *)(DAT_006a5f3c + param_2 * 0x120 + param_1 * 0x5b20) | 0x10;
+    }
+    if (param_3 == 0x72) {
+      iVar1 = FUN_004b50c0(param_1);
+      FUN_004cc56d(param_1, param_1, param_2, param_1, iVar1,
+                   s_Sinbad_draws____0052e914, 0);
+      if ((*(byte *)(DAT_004ff594 + *(int *)(DAT_006a5f34 + iVar1 * 0x120 +
+                                             param_1 * 0x5b20) * 0x34) &amp; 1) == 0) {
+        FUN_0044913a(param_1, iVar1);
+        *(int *)(DAT_006a5f34 + iVar1 * 0x120 + param_1 * 0x5b20) = -1;
+        *(int *)(DAT_0068ecb0 + param_1 * 4) = *(int *)(DAT_0068ecb0 + param_1
+                                                        * 4) + -1;
+        if (DAT_0066aaf4 != 1) {
+          FUN_00472180(0x18);
+        }
+      }
+    }
+    uVar2 = 0;
+  }
+  return uVar2;
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-after" class="outline-4">
+<h4 id="after">After</h4>
+<div class="outline-text-4" id="text-after">
+<div class="org-src-container">
+<pre class="src src-c">/*
+ * FUNCTION: Card_Sinbad_Draw
+ *
+ * DESCRIPTION:
+ *   Executes the activated draw ability for Sinbad.
+ *
+ * PROCEDURAL STEPS:
+ *   1. Check if card is untapped and free of summoning sickness (Event 0x73).
+ *   2. Tap the permanent to pay activation cost (Event 0x6D).
+ *   3. Draw top card from active library (Event 0x72).
+ *   4. Check card color identity: if not a land (ColorMask &amp; 1 == 0), discard
+ it.
+*/
+bool Card_Sinbad_Draw(int player, int card_index, int event_code)
+{
+  int drawn_slot;
+  bool can_activate;
+
+  /* Event 0x73: Validate if ability can be activated */
+  if (event_code == EVENT_CAN_ACTIVATE) {
+    can_activate = (*(uint32_t *)(&amp;g_CardSlot_Flags + card_index * 0x120 +
+                                  player * 0x5b20) &amp; (FLAG_TAPPED | FLAG_SUMMONING_SICK)) == 0;
+  }
+  else {
+    /* Event 0x6D: Pay activation cost (Tap card) */
+    if (event_code == EVENT_PAY_COST) {
+      *(uint32_t *)(&amp;g_CardSlot_Flags + card_index * 0x120 + player *
+                    0x5b20) |= FLAG_TAPPED;
+    }
+
+    /* Event 0x72: Resolve ability effect */
+    if (event_code == EVENT_RESOLVE_TRIGGER) {
+      drawn_slot = Magic_ExecuteDrawPhase(player);
+      Ai_LogAction(player, card_index, drawn_slot, "Sinbad draws...");
+
+      /* Check if drawn card is NOT a Land (Bit 0 in color table
+         indicates Land) */
+      if (((&amp;g_MasterCardColorTable)[*(int *)(&amp;g_CardSlot_CardId +
+                                              drawn_slot * 0x120 + player * 0x5b20) * 0x34] &amp; COLOR_LAND) == 0) {
+        Pic_DisplayDiscardAnimation(player, drawn_slot);
+
+        /* Discard drawn card to graveyard */
+        *(int *)(&amp;g_CardSlot_CardId + drawn_slot * 0x120 + player *
+                 0x5b20) = -1;
+        g_ActivePlayerSpellPriority[player]--;
+
+        if (g_IsAiThinking != 1) {
+          Magic_UpkeepPhase(PHASE_DISCARD_TRIGGER);
+        }
+      }
+    }
+    can_activate = false;
+  }
+  return can_activate;
+}
+
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-mysteries-answered" class="outline-2">
+<h2 id="mysteries-answered">Mysteries Answered</h2>
+<div class="outline-text-2" id="text-mysteries-answered">
+<ul class="org-ul">
+<li><b>Does the Enemy AI Cheat?</b>
+<i>Myth:</i> The AI can see your hand
+<i>Reality:</i> <b>No.</b> The AI will try to infer what is in your hand, but there are explicit restrictions that prevent the AI from seeing the players hand or library.</li>
+
+<li><b>How are Starting Decks Generated?</b>
+Using a combination of known poor cards but also including an "anchor card" that was stronger so the player could build a deck around it. Often these anchor cards were good creatures like Serra Angel or Sengir Vampire.</li>
+
+<li><b>Proprietary Asset Formats</b>
+When I started my 30th Anniversary edition, I spent a lot of time reading the excellent series of articles on the .PIC format on <a href="https://canadianavenger.io/">canadianavenger.io</a> so I could extract the original artwork. I wrote a <a href="https://github.com/benprew/mp_pic_tools">set of tools</a> to help encode/decode .PIC and .SPR files, but encoding .SPR files from .PNG didn't work initially. Now, with the full source I get pixel perfect encoding/decoding!</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-internal-test-harnesses" class="outline-2">
+<h2 id="internal-test-harnesses">Internal Test Harnesses</h2>
+<div class="outline-text-2" id="text-internal-test-harnesses">
+<p>
+One of the coolest discoveries in the binary was several internal test applications. These appear to have been custom test beds written during development to prototype game mechanics and UI flows before the main campaign was stitched together.
+</p>
+
+<p>
+To get the decompiled codebase running on modern systems:
+</p>
+<ul class="org-ul">
+<li><b>Test Harnesses:</b> Built a lightweight SDL2 shim to mock the legacy graphics/sound calls. You can build with `make sidtest`</li>
+<li><b><b>Full Game:</b></b> Runs cleanly under Wine, bridging legacy Win32/DirectX APIs to modern OSes.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-final-words-amp-what-s-next" class="outline-2">
+<h2 id="final-words-amp-what-s-next">Final Words &amp; What's Next</h2>
+<div class="outline-text-2" id="text-final-words-amp-what-s-next">
+<p>
+What started as a curiosity with an eBay CD-ROM turned into a software archaeology project. We now have a readable, compilable ANSI C99 codebase that can be read by others. This opens up a lot of options for modding, bug fixing and derivative games.
+</p>
+
+<p>
+In my case this will help me understand, in detail, how the original worked and how I can preserve that in the <a href="https://github.com/benprew/s30">30th Anniversary Edition</a> I'm building.
+</p>
+
+<p>
+Additionally, getting an unmaintained 1997 DirectX 2 game to decompile into 3,500+ functions of 100% valid ANSI C99 with zero compiler errors and authentic subsystem structures shows how powerful Ghidra and modern AI can be for software preservation.
+</p>
+
+<p>
+If you want to explore the source, inspect the AI routines, or build the engine yourself:
+</p>
+<ul class="org-ul">
+<li><b>GitHub Repository:</b> <a href="https://github.com/benprew/...">Browse the Decompiled C99 Source</a></li>
+<li><b>Technical Specs &amp; AI FAQ:</b> <a href="https://github.com/benprew/.../docs">Deep-dive into .SPR, .PIC, and AI mechanics</a></li>
+</ul>
+
+<p>
+Run the original test harnesses with <code>make sidtest</code>
+</p>
+
+<p>
+<div class="cssbox">
+               <a id="image-1" href="#image-1">
+                 <img class="cssbox_thumb" src="./bazaar.png" alt="bazaar.png" />
+                 <span class="cssbox_full">
+                   <img src="./bazaar.png" alt="bazaar.png" />
+                 </span>
+               </a>
+               <a class="cssbox_close" href="#void"></a>
+             </div>
+<div class="cssbox">
+               <a id="image-2" href="#image-2">
+                 <img class="cssbox_thumb" src="./duel.png" alt="duel.png" />
+                 <span class="cssbox_full">
+                   <img src="./duel.png" alt="duel.png" />
+                 </span>
+               </a>
+               <a class="cssbox_close" href="#void"></a>
+             </div>
+<div class="cssbox">
+               <a id="image-3" href="#image-3">
+                 <img class="cssbox_thumb" src="./menu.png" alt="menu.png" />
+                 <span class="cssbox_full">
+                   <img src="./menu.png" alt="menu.png" />
+                 </span>
+               </a>
+               <a class="cssbox_close" href="#void"></a>
+             </div>
+<div class="cssbox">
+               <a id="image-4" href="#image-4">
+                 <img class="cssbox_thumb" src="./town.png" alt="town.png" />
+                 <span class="cssbox_full">
+                   <img src="./town.png" alt="town.png" />
+                 </span>
+               </a>
+               <a class="cssbox_close" href="#void"></a>
+             </div>
+<div class="cssbox">
+               <a id="image-5" href="#image-5">
+                 <img class="cssbox_thumb" src="./world.png" alt="world.png" />
+                 <span class="cssbox_full">
+                   <img src="./world.png" alt="world.png" />
+                 </span>
+               </a>
+               <a class="cssbox_close" href="#void"></a>
+             </div>
+</p>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026-08-31</p>
+<p class="author">Author: Ben</p>
+</div>
+</body>
+</html>
