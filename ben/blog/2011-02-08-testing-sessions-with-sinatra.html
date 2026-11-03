@@ -37,8 +37,8 @@ Here's the breakdown of the code,
 In the Rakefile:
 </p>
 <div class="org-src-container">
-<pre class="src src-ruby">ENV['RACK_ENV']='test'
-</pre>
+<pre class="src src-ruby"><code>ENV['RACK_ENV']='test'
+</code></pre>
 </div>
 
 <p>
@@ -46,12 +46,12 @@ In the app (picklespears.rb)
 </p>
 
 <div class="org-src-container">
-<pre class="src src-ruby">if test?
+<pre class="src src-ruby"><code>if test?
   set :sessions, false
 else
   set :sessions, true
 end
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -59,8 +59,8 @@ And finally, in the test itself (test/test_player.rb)
 </p>
 
 <div class="org-src-container">
-<pre class="src src-ruby">post '/player/update', { :name =&gt; 'new_name' }, 'rack.session' =&gt; { :player_id =&gt; player.id }
-</pre>
+<pre class="src src-ruby"><code>post '/player/update', { :name =&gt; 'new_name' }, 'rack.session' =&gt; { :player_id =&gt; player.id }
+</code></pre>
 </div>
 </div>
 <div id="postamble" class="status">

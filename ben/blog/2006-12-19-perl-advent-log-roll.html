@@ -43,7 +43,7 @@ If I wanted to write a separate script to rotate all the log files for me, it mi
 </p>
 
 <div class="org-src-container">
-<pre class="src src-perl">#!/usr/bin/perl;
+<pre class="src src-perl"><code>#!/usr/bin/perl;
 
 use Logfile::Rotate;
 
@@ -57,7 +57,7 @@ my @logs = map {
 
 for (@logs) { $_-&gt;rotate() }
 
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -76,7 +76,7 @@ This method is called log(), and it handles all the logging for each file, as we
 So, if I wanted to rotate each log file at 100 Mb, regardless of when it was last rotated, the code might look something like mod17i.pl (internal):
 </p>
 <div class="org-src-container">
-<pre class="src src-perl">sub log
+<pre class="src src-perl"><code>sub log
 {
     my ($self, $message) = @_;
 
@@ -90,7 +90,7 @@ So, if I wanted to rotate each log file at 100 Mb, regardless of when it was las
             )-&gt;rotate;
     }
 }
-</pre>
+</code></pre>
 </div>
 
 <p>

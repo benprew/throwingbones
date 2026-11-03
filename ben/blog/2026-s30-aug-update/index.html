@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shandalar August Update</title>
+<meta name="author" content="Ben" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Shandalar August Update</h1>
+<p><strong>Tags:</strong> <span class="tags"><a href="../tags/s30.html">s30</a> <a href="../tags/programming.html">programming</a></span></p>
+
+<p>
+Since decompiling Shandalar earlier I've been able to use it to help implement some features in the Anniversary edition, specifically terrain generation and placement. It's still a work in progress, but looks much better than before.
+</p>
+
+<p>
+Game saves have been added to the Web and Android versions, you should now be able to load previous games. Games save automatically.
+</p>
+
+<p>
+This release also includes a new set - The Dark! 71/87 cards have been implemented with more to come.  Other requested features include: a concede button, graveyard targeting, and more general bug fixes. I also spent some time improving the card power ranking model, which is used for rewards and prices in the game.
+</p>
+
+<p>
+And, last but not least, thanks to our contributors! Thanks to Jennifer M. for fixing a bug that allowed you to bribe enemies even when you didn't have enough gold to pay them and for implementing the food system. And to Flo F. for fixing a bug when showing dual lands.
+</p>
+
+<p>
+Thanks for helping make the game a little better!
+</p>
+
+<p>
+v1.1.0 is available on the <a href="https://github.com/benprew/s30/releases/tag/v1.1.0">Releases Page</a> and you can <a href="https://throwingbones.com/ben/s30/">play the Web Version</a> now!
+</p>
+<div id="outline-container-full-list-of-changes" class="outline-2">
+<h2 id="full-list-of-changes">Full list of changes:</h2>
+<div class="outline-text-2" id="text-full-list-of-changes">
+</div>
+<div id="outline-container-new-content-and-world" class="outline-3">
+<h3 id="new-content-and-world">New content and world</h3>
+<div class="outline-text-3" id="text-new-content-and-world">
+<ul class="org-ul">
+<li>Rebuilt world generation to resemble original Shandalar more closely, with connected landmasses, water borders, natural terrain bands and transitions, biome-matched castles, and more consistent placement.</li>
+<li>Added persistent saves to WebAssembly and Android builds.</li>
+<li>Added a food system for overland travel, with consumption slowed to one-third of its initial rate.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-progression-and-economy" class="outline-3">
+<h3 id="progression-and-economy">Progression and economy</h3>
+<div class="outline-text-3" id="text-progression-and-economy">
+<ul class="org-ul">
+<li>Reworked starting decks and collections to better match original Shandalar, including 50 total starting cards, revised color distributions, and a guaranteed useful rare without top-tier power cards.</li>
+<li>Duel rewards now scale more strongly with enemy difficulty and can include better cards, lands, gold, and amulets.</li>
+<li>Added tier-based card prices with market-value adjustments and a 25-gold shop refresh.</li>
+<li>Replaced the old ten-level card ranking with updated S–F rankings trained from Old School deck lists. This changes shop prices, rewards, starting cards, and enemy card selection.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-duels-and-rules" class="outline-3">
+<h3 id="duels-and-rules">Duels and rules</h3>
+<div class="outline-text-3" id="text-duels-and-rules">
+<ul class="org-ul">
+<li>Added all 87 cards from The Dark to S30’s card catalog. The rules engine fully implements 71; 12 spells and four lands remain nonfunctional stubs.</li>
+<li>Added a Concede button and confirmation dialog.</li>
+<li>Added graveyard browsing and targeting across either player’s graveyard.</li>
+<li>Mana and cost payments are now atomic: a failed cast or activation no longer leaves mana or other costs partially spent.</li>
+<li>Fixed restricted and bonus mana, including Mishra’s Workshop, and corrected Manabarbs mana-tap triggers.</li>
+<li>Fixed excess combat-damage assignment, Ankh of Mishra, Reverse Damage, and power-based blocking restrictions.</li>
+<li>Basic lands can use terrain-aware artwork, while dual lands no longer incorrectly display basic-land art.</li>
+<li>Leaving a duel now cancels its game loop cleanly.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-ai" class="outline-3">
+<h3 id="ai">AI</h3>
+<div class="outline-text-3" id="text-ai">
+<ul class="org-ul">
+<li>Improved attacking, blocking, targeting, and combat-trick timing.</li>
+<li>The AI now holds temporary pump spells for useful combat windows, can use them defensively against removal, and recognizes lethal pump plays.</li>
+<li>X-damage spells choose useful or lethal values and avoid being wasted on creatures they cannot kill.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-reliability-and-presentation" class="outline-3">
+<h3 id="reliability-and-presentation">Reliability and presentation</h3>
+<div class="outline-text-3" id="text-reliability-and-presentation">
+<ul class="org-ul">
+<li>Older saves containing removed cards or sets now load safely.</li>
+<li>Added automatic crash recovery and in-app bug reporting.</li>
+<li>Fixed duplicate and stale random encounters and hid bribery controls for enemies that cannot be bribed.</li>
+<li>Reduced startup time and memory use by loading cards and sounds on demand.</li>
+<li>Improved web scaling, Android packaging, audio handling, movement at 60 TPS, and ambient-sound behavior.</li>
+</ul>
+
+<p>
+<div class="cssbox">
+               <a id="image-1" href="#image-1">
+                 <img class="cssbox_thumb" src="./minimap.png" alt="minimap.png" />
+                 <span class="cssbox_full">
+                   <img src="./minimap.png" alt="minimap.png" />
+                 </span>
+               </a>
+               <a class="cssbox_close" href="#void"></a>
+             </div>
+<div class="cssbox">
+               <a id="image-2" href="#image-2">
+                 <img class="cssbox_thumb" src="./the_dark.png" alt="the_dark.png" />
+                 <span class="cssbox_full">
+                   <img src="./the_dark.png" alt="the_dark.png" />
+                 </span>
+               </a>
+               <a class="cssbox_close" href="#void"></a>
+             </div>
+<div class="cssbox">
+               <a id="image-3" href="#image-3">
+                 <img class="cssbox_thumb" src="./overworld.png" alt="overworld.png" />
+                 <span class="cssbox_full">
+                   <img src="./overworld.png" alt="overworld.png" />
+                 </span>
+               </a>
+               <a class="cssbox_close" href="#void"></a>
+             </div>
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026-09-11</p>
+<p class="author">Author: Ben</p>
+</div>
+</body>
+</html>

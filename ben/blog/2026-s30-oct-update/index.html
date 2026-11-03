@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shandalar: 30th Anniversary Edition - October Update</title>
+<meta name="author" content="Ben" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Shandalar: 30th Anniversary Edition - October Update</h1>
+<p><strong>Tags:</strong> <span class="tags"><a href="../tags/s30.html">s30</a> <a href="../tags/programming.html">programming</a></span></p>
+
+<p>
+I've fallen behind on my monthly updates, I started a new job in September and have been busy getting up to speed. Also I have focusing more time on the game engine, though I haven't gotten to a point where I'm ready to release my changes yet.
+</p>
+
+<p>
+Thanks to all the contributors (lephlaux, alxsjk, blinry, jennifer, Alex, sgargel and misha-cilantro), I appreciate the help and the bug reports you've given me!
+</p>
+
+<p>
+Since v1.1.0, the biggest additions are Arena random encounters and more classic cards.
+</p>
+<div id="outline-container-play-download" class="outline-2">
+<h2 id="play-download">Play / Download</h2>
+<div class="outline-text-2" id="text-play-download">
+<ul class="org-ul">
+<li><a href="https://throwingbones.com/ben/s30/">Play in Browser</a></li>
+<li><a href="https://github.com/benprew/s30/releases/latest">Download for Desktop &amp; Android</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-scenario-test" class="outline-2">
+<h2 id="scenario-test">Scenario Test</h2>
+<div class="outline-text-2" id="text-scenario-test">
+<p>
+I'm also working on building a corpus of scenario tests that can be used to verify correct behavior across different engines.
+</p>
+
+<p>
+Example:
+    Attacking
+    1: a 4/4 human that gives OTHER humans indestructible
+    2: an 8/8 human that now has indestructible, due to the first attacker.
+</p>
+
+<p>
+Blocking
+1: a 6/6 blocks the 4/4
+2: a 1/1 with deathtouch blocks the 8/8
+</p>
+
+<p>
+Q: What is the state of the board after combat resolves?
+A: The 6/6 and the 8/8 remain on the board. The 6/6 has 4 damage marked against it, the 8/8 has 1 damage marked against it
+</p>
+
+<p>
+Expect updates on that soon.
+</p>
+</div>
+</div>
+<div id="outline-container-full-list-of-changes" class="outline-2">
+<h2 id="full-list-of-changes">Full list of changes:</h2>
+<div class="outline-text-2" id="text-full-list-of-changes">
+<ul class="org-ul">
+<li>Arenas: Build a deck from boosters and battle through seven rounds for gold, cards, and amulets.</li>
+<li>More cards: Added Astral cards and HarperPrism promos.</li>
+<li>Improved duels: Choose phase stops.</li>
+<li>Easier deck building: Clearer filters, reliable dragging, and warnings for undersized decks.</li>
+<li>Smoother exploration: Improved camera movement.</li>
+<li>More card fixes: Improved protection and other rules behavior.</li>
+
+<li><div class="cssbox">
+               <a id="image-1" href="#image-1">
+                 <img class="cssbox_thumb" src="./arena.png" alt="arena.png" />
+                 <span class="cssbox_full">
+                   <img src="./arena.png" alt="arena.png" />
+                 </span>
+               </a>
+               <a class="cssbox_close" href="#void"></a>
+             </div></li>
+<li><div class="cssbox">
+               <a id="image-2" href="#image-2">
+                 <img class="cssbox_thumb" src="./report-bug.png" alt="report-bug.png" />
+                 <span class="cssbox_full">
+                   <img src="./report-bug.png" alt="report-bug.png" />
+                 </span>
+               </a>
+               <a class="cssbox_close" href="#void"></a>
+             </div></li>
+<li><div class="cssbox">
+               <a id="image-3" href="#image-3">
+                 <img class="cssbox_thumb" src="./report-bug2.png" alt="report-bug2.png" />
+                 <span class="cssbox_full">
+                   <img src="./report-bug2.png" alt="report-bug2.png" />
+                 </span>
+               </a>
+               <a class="cssbox_close" href="#void"></a>
+             </div></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026-11-01</p>
+<p class="author">Author: Ben</p>
+</div>
+</body>
+</html>

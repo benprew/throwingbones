@@ -28,7 +28,7 @@ Here a sample of my code:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-ruby">require 'rubygems'
+<pre class="src src-ruby"><code>require 'rubygems'
 require 'optparse'
 require 'sinatra/base'
 
@@ -37,7 +37,7 @@ options = {}
 OptionParser.new do |op|
   op.on('-e env') { |val| set :environment, val.to_sym }
 end.parse!
-</pre>
+</code></pre>
 </div>
 
 <p>
